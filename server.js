@@ -8,16 +8,7 @@ app.post('/generate-image', async (req, res) => {
     let browser;
     try {
         browser = await puppeteer.launch({
-            args: [
-                '--no-sandbox',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-                '--disable-accelerated-2d-canvas',
-                '--no-first-run',
-                '--no-zygote',
-                '--single-process',
-                '--disable-gpu'
-            ],
+            args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
             executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || null,
         });
         const page = await browser.newPage();
@@ -30,10 +21,10 @@ app.post('/generate-image', async (req, res) => {
         res.send(imageBuffer);
     } catch (e) {
         if (browser) await browser.close();
-        res.status(500).send("Error generating image: " + e.message);
+        res.status(500).send("Error: " + e.message);
     }
 });
 
 app.listen(process.env.PORT || 3000, () => {
-    console.log('Server is running...');
+    console.log('Server is live on port 3000');
 });
